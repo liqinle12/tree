@@ -559,7 +559,7 @@ body.ui-hidden #snow-canvas{opacity:0 !important;visibility:hidden;}
   <div class="envelope-card">
     <span class="envelope-badge">✦ STARLIGHT CHRISTMAS · 2026 ✦</span>
     <span class="envelope-sub">A Private Galaxy Crafted For</span>
-    <span class="envelope-to">To: <span id="cover-to-name">亲爱的你</span></span>
+    <span class="envelope-to">To: <span id="cover-to-name">君君</span></span>
     <div class="envelope-divider"></div>
     <span class="envelope-desc">
       这里藏着一棵由三千颗星尘与回忆凝结的圣诞树<br>
@@ -569,7 +569,7 @@ body.ui-hidden #snow-canvas{opacity:0 !important;visibility:hidden;}
       <span class="seal-icon">🎄</span>
       <span class="seal-text">轻触拆开圣诞星河</span>
     </button>
-    <span id="cover-from-name" class="envelope-from">From · 我</span>
+    <span id="cover-from-name" class="envelope-from">From · 乐乐</span>
   </div>
 </div>
 
@@ -580,7 +580,7 @@ body.ui-hidden #snow-canvas{opacity:0 !important;visibility:hidden;}
   <header class="header-block">
     <p class="title-eyebrow"><span>CHRISTMAS IN YOUR HANDS · 2026</span></p>
     <h1 id="main-title"><span>Merry Christmas</span></h1>
-    <p id="sub-dedication"><span>✦ To: 亲爱的你 ✦</span></p>
+    <p id="sub-dedication"><span>✦ To: 君君 ✦</span></p>
   </header>
 
   <div class="top-right-bar">
@@ -617,9 +617,9 @@ body.ui-hidden #snow-canvas{opacity:0 !important;visibility:hidden;}
 <div id="letter-modal" class="modal-backdrop" hidden>
   <div class="letter-paper">
     <span class="letter-ornament">✦ MERRY CHRISTMAS &amp; HAPPY NEW YEAR ✦</span>
-    <h3 id="letter-to">致 亲爱的你：</h3>
-    <span id="letter-body" class="letter-body">你看，这棵由三千颗星尘汇聚的圣诞树。</span>
-    <span id="letter-from" class="letter-sign">—— 我</span>
+    <h3 id="letter-to">致 君君：</h3>
+    <span id="letter-body" class="letter-body">你看，这棵由三千颗星尘汇聚的圣诞树，按住会为你盛开，松手便化作星海。</span>
+    <span id="letter-from" class="letter-sign">—— 乐乐</span>
     <button type="button" class="pill-btn highlight modal-close-btn" id="letter-close"><span>收好心意</span></button>
   </div>
 </div>
@@ -774,8 +774,8 @@ const DEFAULT_PHOTOS = [
 const DEFAULT_PHOTOS_VER = 2;
 
 const DEFAULT_CONFIG = {
-  to: '亲爱的你',
-  from: '我',
+  to: '君君',
+  from: '乐乐',
   title: 'Merry Christmas',
   letter: '你看，这棵由三千颗星尘汇聚的圣诞树，按住会为你盛开，松手便化作星海。\n愿岁岁年年，万喜万般宜。圣诞快乐，不止今夜。',
   photos: DEFAULT_PHOTOS.map((p) => Object.assign({}, p)),
@@ -797,6 +797,14 @@ try{
 }catch(e){ /* ignore */ }
 if(!Array.isArray(config.photos)) config.photos = [];
 if(['gold','rose','ice'].indexOf(config.theme) < 0) config.theme = 'ice';
+/* 收信人/寄信人改成君君、乐乐：本地旧配置一次性覆盖，之后仍以本地为准 */
+if(!(Number(config.nver) >= 1)){
+  config.to = '君君';
+  config.from = '乐乐';
+  config.nver = 1;
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); }catch(e){}
+}
+
 /* 老版本存下来的是空照片，这里一次性换上默认图床照片，之后用户删了就保持删掉 */
 if(!(Number(config.pver) >= DEFAULT_PHOTOS_VER)){
   config.photos = DEFAULT_PHOTOS.map((p) => Object.assign({}, p));
