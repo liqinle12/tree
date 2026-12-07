@@ -2937,8 +2937,8 @@ function processGestures(result){
   else { gCandidate = raw; gFrames = raw ? 1 : 0; }
 
   const label = raw === 'FIST' ? '✊ 握拳 · 聚星成树'
-    : raw === 'OPEN' ? '🖐 张掌 · 星海散开'
-    : raw === 'PINCH' ? '🤏 捏合 · 抽出照片'
+    : raw === 'OPEN' ? (state.focusIndex >= 0 ? '🖐 张掌 · 收起照片' : '🖐 张掌 · 星海散开')
+    : raw === 'PINCH' ? '🤏 捏合 · 抽出照片，张掌返回'
     : '👀 已看到手，试试握拳或张掌';
   setHud(label, !!raw);
 
@@ -2950,10 +2950,16 @@ function processGestures(result){
   if(raw === 'FIST'){
     if(state.target < 0.9) setMorph(1);
   }else if(raw === 'OPEN'){
-    if(state.target > 0.1) setMorph(0);
+    /* 抽回忆时可以张掌返回：有聚焦照片就先收回照片，否则散成星海 */
+    if(state.focusIndex >= 0) closePhoto();
+    else if(state.target > 0.1) setMorph(0);
   }else if(raw === 'PINCH' && prev !== 'PINCH'){
-    const list = currentPhotos();
-    if(list.length) openPhoto(Math.floor(Math.random() * list.length));
+    /* 还没抽照片就随机抽一张；已经在看照片时就捏到下一张 */
+    if(state.focusIndex >= 0) nextPhoto();
+    else {
+      const list = currentPhotos();
+      if(list.length) openPhoto(Math.floor(Math.random() * list.length));
+    }
   }
 }
 
