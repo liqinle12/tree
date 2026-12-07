@@ -388,6 +388,9 @@ input[type="file"]{position:absolute;width:1px;height:1px;opacity:0;pointer-even
   color:var(--accent);font-size:11px;font-family:'Noto Sans SC',sans-serif;
 }
 
+/* 定制抽屉已关闭：整块不显示，也不再挂任何入口 */
+#studio, #edit-btn{display:none !important;}
+
 /* ===================== 定制抽屉 ===================== */
 .studio{
   position:fixed;top:76px;right:22px;bottom:96px;width:348px;
@@ -606,7 +609,6 @@ body.ui-hidden #snow-canvas{opacity:0 !important;visibility:hidden;}
       <button type="button" class="dock-btn" id="letter-btn"><span>💌 信笺</span></button>
       <button type="button" class="dock-btn" id="save-btn"><span>📸 海报</span></button>
       <button type="button" class="dock-btn" id="help-btn"><span>❔ 指南</span></button>
-      <button type="button" class="dock-btn" id="edit-btn"><span>✎ 定制</span></button>
     </div>
   </div>
 </div>
@@ -3467,6 +3469,7 @@ function buildShortUrl(){
 
 function openStudio(){
   const s = $('#studio');
+  if(!s) return;            /* 定制入口已关闭 */
   s.hidden = false;
   const cap = $('#f-caption');
   if(cap) cap.value = config.photoCaption || '2026 Merry Christmas';
@@ -3510,7 +3513,7 @@ function bindUI(){
       if(mode === 'TREE'){ const c0 = cardByIndex(state.focusIndex); if(c0) dropHiRes(c0.userData); state.focusIndex = -1; setMorph(1); }
       if(mode === 'SCATTER'){ const c1 = cardByIndex(state.focusIndex); if(c1) dropHiRes(c1.userData); state.focusIndex = -1; setMorph(0); }
       if(mode === 'FOCUS'){
-        if(!currentPhotos().length){ toast('先在「定制」里加几张照片吧'); return; }
+        if(!currentPhotos().length){ toast('这棵树还没挂照片'); return; }
         nextPhoto();
       }
     });
@@ -3560,7 +3563,8 @@ function bindUI(){
   });
 
   // 定制抽屉
-  $('#edit-btn').addEventListener('click', () => {
+  const _editBtn = $('#edit-btn');
+  if(_editBtn) _editBtn.addEventListener('click', () => {
     const s = $('#studio');
     if(s.hidden) openStudio(); else s.hidden = true;
   });
